@@ -9,9 +9,9 @@
         state: directory
         mode: "0755"
 
-    - name: Copy docker-compose file
-      copy:
-        src: ../files/technitium/docker-compose.yml
+    - name: Render docker-compose file
+      template:
+        src: ../templates/technitium/docker-compose.yml.j2
         dest: /opt/technitium/docker-compose.yml
         mode: "0644"
 

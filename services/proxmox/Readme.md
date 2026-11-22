@@ -26,8 +26,8 @@
 ### DNS
 
 - **Software**: Technitium DNS Server (Docker)
-- **Primary**: dns00 — 192.168.4.7 (pve00)
-- **Secondary**: dns01 — 192.168.4.8 (pve01)
+- **Primary**: dns00 — 192.168.4.8 (pve00)
+- **Secondary**: dns01 — 192.168.4.7 (pve01)
 - **Domain**: joeloveless.net (websites)
 - **Internal Domain**: int.joeloveless.net (SSH, internal configurations)
 - **DHCP**: Eero router distributes DNS servers to clients
@@ -101,6 +101,6 @@ PVE Nodes ──────────►  PBS (pve-backups)
 | Caddy (reverse proxy) | caddy00 (VM 100) | — | 443 | HTTP/3 enabled |
 | Home Assistant | homeassistant00 (VM 101) | — | — | |
 | Semaphore | semaphore00 (VM 102) | 192.168.4.25 | 3000 | Ansible UI, Docker |
-| Technitium DNS | dns00 (VM 104) | 192.168.4.7 | 53, 5380 | Docker, host networking |
-| Technitium DNS | dns01 (VM 103) | 192.168.4.8 | 53, 5380 | Docker, host networking |
+| Technitium DNS | dns00 (VM 104) | 192.168.4.8 | 53, 5380 | Docker, host networking |
+| Technitium DNS | dns01 (VM 103) | 192.168.4.7 | 53, 5380 | Docker, host networking |
 | Pulse Monitoring | pulse01 (VM 105) | — | — | |

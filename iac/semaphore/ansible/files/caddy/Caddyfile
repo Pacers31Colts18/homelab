@@ -78,13 +78,6 @@ actualbudget00.joeloveless.net {
 	}
 }
 
-uptimekuma.joeloveless.net {
-	reverse_proxy 192.168.4.125:3444
-	tls {
-		dns cloudflare {env.CLOUDFLARE_API_TOKEN}
-		resolvers 1.1.1.1
-	}
-}
 tailscale00.joeloveless.net {
 	reverse_proxy 192.168.4.10
 	tls {
@@ -95,14 +88,6 @@ tailscale00.joeloveless.net {
 
 immich.joeloveless.net {
 	reverse_proxy 192.168.4.125:2283
-	tls {
-		dns cloudflare {env.CLOUDFLARE_API_TOKEN}
-		resolvers 1.1.1.1
-	}
-}
-
-portainer.joeloveless.net {
-	reverse_proxy 192.168.4.125:9000
 	tls {
 		dns cloudflare {env.CLOUDFLARE_API_TOKEN}
 		resolvers 1.1.1.1
@@ -216,64 +201,8 @@ dns01.joeloveless.net {
 	}
 }
 
-dns02.joeloveless.net {
-	reverse_proxy 192.168.4.125:5380
-	tls {
-		dns cloudflare {env.CLOUDFLARE_API_TOKEN}
-		resolvers 1.1.1.1
-	}
-}
-
-bazarr.joeloveless.net {
-	reverse_proxy 192.168.4.125:6767
-	tls {
-		dns cloudflare {env.CLOUDFLARE_API_TOKEN}
-		resolvers 1.1.1.1
-	}
-}
-
-sonarr.joeloveless.net {
-	reverse_proxy 192.168.4.125:8989
-	tls {
-		dns cloudflare {env.CLOUDFLARE_API_TOKEN}
-		resolvers 1.1.1.1
-	}
-}
-
-radarr.joeloveless.net {
-	reverse_proxy 192.168.4.125:7878
-	tls {
-		dns cloudflare {env.CLOUDFLARE_API_TOKEN}
-		resolvers 1.1.1.1
-	}
-}
-
-lidarr.joeloveless.net {
-	reverse_proxy 192.168.4.125:8686
-	tls {
-		dns cloudflare {env.CLOUDFLARE_API_TOKEN}
-		resolvers 1.1.1.1
-	}
-}
-
-nzbget.joeloveless.net {
-	reverse_proxy 192.168.4.125:6789
-	tls {
-		dns cloudflare {env.CLOUDFLARE_API_TOKEN}
-		resolvers 1.1.1.1
-	}
-}
-
 plex.joeloveless.net {
 	reverse_proxy 192.168.4.125:32400
-	tls {
-		dns cloudflare {env.CLOUDFLARE_API_TOKEN}
-		resolvers 1.1.1.1
-	}
-}
-
-prowlarr.joeloveless.net {
-	reverse_proxy 192.168.4.125:9696
 	tls {
 		dns cloudflare {env.CLOUDFLARE_API_TOKEN}
 		resolvers 1.1.1.1
