@@ -1,0 +1,67 @@
+---
+- name: Clean up old kernels
+  hosts: "{{ target_hosts | default('all') }}"
+  become: true
+  vars:
+    preview: "{{ not (apply_changes | default(false) | bool) }}"
+  tasks:
+    - name: Stop on non-Debian hosts
+      assert:
+        that: ansible_facts['os_family'] == 'Debian'
+
+    - name: Collect disk usage and installed kernels
+      command:
+        argv: "{{ item }}"
+      loop:
+        - [df, -h]
+        - [uname, -r]
+        - [dpkg, --list, "linux-image*"]
+        - [journalctl, --disk-usage]
+      register: report
+      changed_when: false
+      check_mode: false
+
+    - name: Show report
+      debug:
+        msg: "{{ item.stdout_lines }}"
+      loop: "{{ report.results }}"
+      loop_control:
+        label: "{{ item.item | join(' ') }}"
+
+    - name: Check Docker disk usage
+      command: docker system df
+      register: docker_df
+      changed_when: false
+      failed_when: false
+      check_mode: false
+
+    - name: Show Docker disk usage
+      debug:
+        var: docker_df.stdout_lines
+      when: docker_df.rc == 0
+
+    - name: Remove unused kernels and packages
+      apt:
+        autoremove: true
+        purge: true
+      check_mode: "{{ preview }}"
+      register: removal
+
+    - name: Show what was removed (or would be)
+      debug:
+        var: removal.stdout_lines | default([])
+
+    - name: Clear the apt download cache
+      apt:
+        clean: true
+      when: not preview
+
+    - name: Show disk usage afterwards
+      command: df -h
+      register: after
+      changed_when: false
+      check_mode: false
+
+    - name: Print disk usage afterwards
+      debug:
+        var: after.stdout_lines
