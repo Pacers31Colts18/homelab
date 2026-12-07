@@ -2,8 +2,6 @@
 - name: Clean up old kernels
   hosts: "{{ target_hosts | default('all') }}"
   become: true
-  vars:
-    preview: "{{ not (apply_changes | default(false) | bool) }}"
   tasks:
     - name: Stop on non-Debian hosts
       assert:
@@ -44,7 +42,6 @@
       apt:
         autoremove: true
         purge: true
-      check_mode: "{{ preview }}"
       register: removal
 
     - name: Show what was removed (or would be)
@@ -54,7 +51,7 @@
     - name: Clear the apt download cache
       apt:
         clean: true
-      when: not preview
+      when: not ansible_check_mode
 
     - name: Show disk usage afterwards
       command: df -h
