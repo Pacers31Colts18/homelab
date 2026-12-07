@@ -1,0 +1,15 @@
+---
+- name: Reboot host
+  hosts: "{{ target_hosts | default('none') }}"
+  become: true
+  serial: 1
+  any_errors_fatal: true
+  tasks:
+    - name: Refuse to reboot the Semaphore VM
+      assert:
+        that: inventory_hostname != 'semaphore00'
+        fail_msg: Rebooting semaphore00 would kill this job. Reboot it from Proxmox.
+
+    - name: Reboot and wait for the host to return
+      reboot:
+        reboot_timeout: 600
