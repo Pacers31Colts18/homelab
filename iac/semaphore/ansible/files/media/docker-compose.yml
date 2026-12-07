@@ -15,7 +15,7 @@ services:
       - 6789:6789
     extra_hosts:
       - ultron.local:192.168.4.125
-    restart: on-failure:5
+    restart: unless-stopped
 
   prowlarr:
     image: lscr.io/linuxserver/prowlarr:latest
