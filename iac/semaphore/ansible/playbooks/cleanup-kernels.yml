@@ -53,6 +53,13 @@
         clean: true
       when: not ansible_check_mode
 
+    - name: Prune Docker build cache
+      command: docker builder prune -f
+      when: docker_df.rc == 0
+
+    - name: Trim the journal to 100M
+      command: journalctl --vacuum-size=100M
+
     - name: Show disk usage afterwards
       command: df -h
       register: after
