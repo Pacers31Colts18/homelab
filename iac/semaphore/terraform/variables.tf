@@ -39,3 +39,20 @@ variable "memory" {
   type    = number
   default = 2048
 }
+
+variable "vm_ip" {
+  type        = string
+  default     = "dhcp"
+  description = "IPv4 address with prefix, such as 192.168.4.50/24, or dhcp."
+
+  validation {
+    condition     = var.vm_ip == "dhcp" || can(cidrhost(var.vm_ip, 0))
+    error_message = "vm_ip must be dhcp or an address with a prefix, such as 192.168.4.50/24."
+  }
+}
+
+variable "vm_gateway" {
+  type        = string
+  default     = "192.168.4.1"
+  description = "IPv4 gateway. Ignored when vm_ip is dhcp."
+}

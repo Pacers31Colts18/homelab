@@ -177,7 +177,9 @@ chown 1001:0 /home/jloveless123/.ssh/known_hosts
 - **Subdirectory:** `iac/semaphore/terraform`
 - **Repository:** `homelab`
 - **Variable Group:** `vg-pve00`
-- **Survey Variables:** `vm_name` (prompted at runtime)
+- **Survey Variables:** `vm_name`, `vm_ip`, `vm_gateway` (prompted at runtime)
+  - `vm_ip` takes an address with a prefix, such as `192.168.4.50/24`, and defaults to `dhcp`
+  - `vm_gateway` defaults to `192.168.4.1` and is ignored with DHCP
 - **Auto approve:** unchecked (review plan before applying)
 
 ### Ansible: Set Hostname
@@ -212,12 +214,11 @@ Finds every `docker-compose.yml` under `/opt` on the target host(s), pulls the l
 
 ## 5. Provisioning Workflow
 
-1. **Run "Provision VM"** template in Semaphore -- enter the VM name when prompted
-2. Wait for Terraform to clone the template and boot the VM
-3. Get the VM's DHCP IP from the Proxmox console
+1. **Run "Provision VM"** template in Semaphore -- enter the VM name, and a static IP and gateway if you want them. Pick an address outside your DHCP range
+2. Wait for Terraform to clone the template and boot the VM. cloud-init sets the hostname to the VM name and applies the IP settings
+3. If you used DHCP, get the VM's IP from the Proxmox console
 4. Add the VM to `iac/semaphore/ansible/inventory/hosts.ini`
-5. **Run "Set Hostname"** template -- enter `target_hosts` (the new VM) and `new_hostname`
-6. **Run "Update Ubuntu"** template to patch the new VM
+5. **Run "Update Ubuntu"** template to patch the new VM
 
 ---
 
