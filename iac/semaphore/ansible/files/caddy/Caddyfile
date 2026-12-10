@@ -1,3 +1,10 @@
+mscp00.joeloveless.net {
+	reverse_proxy 192.168.4.15:3000
+	tls {
+		dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+		resolvers 1.1.1.1
+	}
+}
 patchmon00.joeloveless.net {
 	reverse_proxy 192.168.4.14:3000
 	tls {
