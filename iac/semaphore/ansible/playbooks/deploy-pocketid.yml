@@ -5,14 +5,14 @@
   tasks:
     - name: Create app directory
       file:
-        path: /opt/pocketid
+        path: /opt/pocketid00
         state: directory
         mode: "0755"
 
     - name: Copy docker-compose file
       copy:
         src: ../files/pocketid/docker-compose.yml
-        dest: /opt/pocketid/docker-compose.yml
+        dest: /opt/pocketid00/docker-compose.yml
         mode: "0644"
 
     - name: Stop existing PocketID container
@@ -22,10 +22,10 @@
     - name: Pull images
       command: docker compose pull
       args:
-        chdir: /opt/pocketid
+        chdir: /opt/pocketid00
       timeout: 600
 
     - name: Start PocketID
       command: docker compose up -d
       args:
-        chdir: /opt/pocketid
+        chdir: /opt/pocketid00
