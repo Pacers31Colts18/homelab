@@ -1,0 +1,31 @@
+---
+- name: Deploy PocketID
+  hosts: "{{ target_hosts | default('pocketid00') }}"
+  become: true
+  tasks:
+    - name: Create app directory
+      file:
+        path: /opt/pocketid
+        state: directory
+        mode: "0755"
+
+    - name: Copy docker-compose file
+      copy:
+        src: ../files/pocketid/docker-compose.yml
+        dest: /opt/pocketid/docker-compose.yml
+        mode: "0644"
+
+    - name: Stop existing PocketID container
+      command: docker rm -f pocketid
+      ignore_errors: true
+
+    - name: Pull images
+      command: docker compose pull
+      args:
+        chdir: /opt/pocketid
+      timeout: 600
+
+    - name: Start PocketID
+      command: docker compose up -d
+      args:
+        chdir: /opt/pocketid
