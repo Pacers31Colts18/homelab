@@ -6,11 +6,11 @@ services:
     ports:
       - 1411:1411
     volumes:
-      - "pocket-id-data:/opt/pocketid00/data"
-      - "pocket-id-cache:/opt/pocketid00/cache"
+      - "pocket-id-data:/app/data"
+      - "pocket-id-cache:/app/cache"
     # Optional healthcheck
     healthcheck:
-      test: ["CMD", "/opt/pocketid00/pocket-id", "healthcheck"]
+      test: ["CMD", "/app/pocket-id", "healthcheck"]
       interval: 1m30s
       timeout: 5s
       retries: 2
